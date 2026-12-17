@@ -1,0 +1,45 @@
+/* ==========================================================================
+   OPEN WATERS — 3D sea crossing · GTA-style title fly-through
+   ========================================================================== */
+.sea3d { position: relative; }
+.sea3d-pin { position: relative; height: 100vh; height: 100svh; overflow: hidden; background: linear-gradient(180deg, #1d2a4a, #f2a25c 62%, #0b2a3a 62.2%, #071a24); }
+.sea3d-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.sea3d-veil { position: absolute; inset: 0; pointer-events: none; background:
+    radial-gradient(120% 90% at 50% 45%, transparent 55%, rgba(0, 0, 0, .55)),
+    linear-gradient(180deg, rgba(0, 0, 0, .25), transparent 22%, transparent 78%, rgba(0, 0, 0, .35)); }
+.sea3d-veil::after { content: ''; position: absolute; inset: -50%; opacity: .07; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"); animation: seaGrain .8s steps(4) infinite; }
+@keyframes seaGrain { 0% { transform: translate(0, 0); } 25% { transform: translate(-4%, 3%); } 50% { transform: translate(3%, -2%); } 75% { transform: translate(-2%, -4%); } 100% { transform: translate(0, 0); } }
+.sea3d-bars i { position: absolute; left: 0; right: 0; height: 7vh; background: #000; z-index: 3; pointer-events: none; }
+.sea3d-bars i:first-child { top: 0; } .sea3d-bars i:last-child { bottom: 0; }
+
+/* the title the camera flies through */
+.sea3d-mask { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 4; pointer-events: none; will-change: opacity; }
+.sea3d-word { font: 900 330px/1 var(--f-display); letter-spacing: .02em; }
+.sea3d-word-line { fill: none; stroke: url(#seaWordG); stroke-width: 3; }
+
+.sea3d-head { position: absolute; z-index: 5; left: var(--pad); top: calc(7vh + var(--hud-h) + 10px); opacity: 0; pointer-events: none; }
+.sea3d-head h2 { margin: 0; font: 900 clamp(34px, 5vw, 78px)/1 var(--f-display); text-shadow: 0 4px 30px rgba(0, 0, 0, .5); }
+.sea3d .gold { background: var(--gild); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+.sea3d-caps { position: absolute; z-index: 5; left: var(--pad); bottom: calc(7vh + 34px); margin: 0; padding: 0; list-style: none; max-width: min(520px, 80vw); }
+.sea3d-caps li { position: absolute; left: 0; bottom: 0; width: max-content; max-width: min(520px, 80vw); opacity: 0; transform: translateY(16px); filter: blur(8px); transition: opacity .8s var(--ease), transform .8s var(--ease), filter .8s var(--ease); font: 500 clamp(19px, 2vw, 28px)/1.3 var(--f-body); color: #fff; text-shadow: 0 2px 20px rgba(0, 0, 0, .6); }
+.sea3d-caps li.on { opacity: 1; transform: none; filter: none; }
+.sea3d-caps b { display: block; margin-bottom: 8px; font: 900 clamp(46px, 7vw, 110px)/.9 var(--f-display); letter-spacing: .01em; background: var(--gild); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 4px 24px rgba(0, 0, 0, .35)); }
+.sea3d.dusk .sea3d-caps b { background: linear-gradient(180deg, #f6dc9a, #e4545b 55%, #6d0a11); -webkit-background-clip: text; background-clip: text; }
+
+.sea3d-hud { position: absolute; z-index: 5; right: var(--pad); bottom: calc(7vh + 34px); display: grid; grid-template-columns: auto auto; gap: 6px 14px; align-items: baseline; font: 600 10px/1 var(--f-label); letter-spacing: .26em; text-transform: uppercase; color: rgba(255, 255, 255, .7); text-shadow: 0 1px 8px rgba(0, 0, 0, .6); }
+.sea3d-hud b { font: 700 18px/1 var(--f-display); letter-spacing: .06em; color: #fff; font-variant-numeric: tabular-nums; }
+.sea3d-load { position: absolute; z-index: 6; left: 50%; bottom: 20vh; transform: translateX(-50%); margin: 0; font: 600 11px/1 var(--f-label); letter-spacing: .3em; text-transform: uppercase; color: #fff; transition: opacity .6s; }
+.sea3d-load.gone { opacity: 0; }
+.sea3d.no-gl .sea3d-load { opacity: 1; }
+.sea3d.no-gl .sea3d-load::after { content: ' · 3D unavailable on this device'; }
+
+@media (max-width: 760px) {
+  .sea3d-bars i { height: 5vh; }
+  .sea3d-word { font-size: 300px; }
+  .sea3d-hud { display: none; }
+  .sea3d-caps { bottom: calc(5vh + 24px); }
+}
+@media (prefers-reduced-motion: reduce) { .sea3d-veil::after { animation: none; } }
+.sea3d-head h2 { width: max-content; max-width: calc(100vw - var(--pad) * 2); padding-right: .08em; }
+.seq-nav b { width: 42px; }

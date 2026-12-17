@@ -1,0 +1,127 @@
+/* ==========================================================================
+   AMAL // MEMORY PROTOCOL — features: wheel, fast travel, vault, marquee, ink
+   ========================================================================== */
+
+/* ---------- HUD wheel icon ---------- */
+.wheel-ic { position: relative; width: 14px; height: 14px; border: 1.5px solid currentColor; border-radius: 50%; }
+.wheel-ic::before { content: ''; position: absolute; inset: 3px; border-radius: 50%; background: var(--gold); }
+.wheel-ic::after { content: ''; position: absolute; left: 50%; top: -4px; width: 1.5px; height: 20px; margin-left: -.75px; background: currentColor; transform: rotate(45deg); }
+@media (max-width: 1100px) { #wheelBtn .hud-btn-label, #wheelBtn kbd { display: none; } }
+
+/* ---------- Weapon wheel ---------- */
+.wheel { position: fixed; inset: 0; z-index: 225; display: grid; place-items: center; touch-action: none; }
+.wheel[hidden] { display: none; }
+.wheel-scrim { position: absolute; inset: 0; background: radial-gradient(circle at center, rgba(6,6,8,.55), rgba(2,2,4,.9) 70%); backdrop-filter: blur(5px) grayscale(.85); -webkit-backdrop-filter: blur(5px) grayscale(.85); }
+.wheel-body { position: relative; width: min(560px, 94vw); aspect-ratio: 1; }
+.wheel-body svg { width: 100%; height: 100%; overflow: visible; }
+.ww-ring { fill: none; stroke: rgba(220,174,87,.35); stroke-width: 1; }
+.ww-ring.faint { stroke: rgba(236,229,213,.1); stroke-dasharray: 2 6; }
+.ww-seg path, .ww-act path { fill: rgba(16,14,14,.82); stroke: rgba(220,174,87,.28); stroke-width: 1; transition: fill .2s, stroke .2s; }
+.ww-seg text, .ww-act text { text-anchor: middle; pointer-events: none; fill: var(--bone-2); transition: fill .2s; }
+.ww-num { font: 700 15px var(--f-display); fill: var(--gold) !important; }
+.ww-lbl { font: 600 11px var(--f-label); letter-spacing: .14em; text-transform: uppercase; }
+.ww-act text { font: 700 18px var(--f-display); fill: var(--gold); }
+.ww-seg, .ww-act { cursor: pointer; transition: transform .25s var(--ease); }
+.ww-seg.on path { fill: rgba(141,18,28,.9); stroke: var(--gold); stroke-width: 2; }
+.ww-seg.on text { fill: #fff3d6; }
+.ww-act.on path { fill: rgba(220,174,87,.92); stroke: var(--gold-2); }
+.ww-act.on text { fill: var(--ink-brown); }
+.ww-seg.on { transform: scale(1.04); }
+.wheel-hub { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 21%; aspect-ratio: 1; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: radial-gradient(circle, #1a1412, #07070a); border: 1px solid rgba(220,174,87,.5); box-shadow: 0 0 40px rgba(220,174,87,.15); cursor: pointer; }
+.wheel-hub small { font: 600 8px/1.2 var(--f-label); letter-spacing: .22em; text-transform: uppercase; color: var(--red-2); }
+.wheel-hub strong { margin: 4px 0; font: 700 clamp(11px, 2.4vw, 15px)/1.1 var(--f-display); color: var(--bone); max-width: 90%; }
+.wheel-hub span { font: 500 7px/1.2 var(--f-label); letter-spacing: .16em; text-transform: uppercase; color: var(--mute); }
+body.wheel-open .fragments { filter: grayscale(1); }
+
+/* ---------- Fast travel wipe ---------- */
+.fast-travel { position: fixed; inset: 0; z-index: 228; pointer-events: none; display: grid; grid-template-rows: repeat(12, 1fr); visibility: hidden; }
+.fast-travel.on { visibility: visible; pointer-events: auto; }
+.fast-travel i { display: block; background: linear-gradient(90deg, #f4ecdc, #ffffff 60%, #e9dcbc); transform: scaleX(0); box-shadow: 0 0 0 1px #f4ecdc; }
+.fast-travel i:nth-child(3n) { background: linear-gradient(90deg, #ffffff, #efe4cc); }
+.ft-label { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); text-align: center; color: var(--ink-brown); opacity: 0; }
+.ft-label small { display: block; font: 600 11px/1 var(--f-label); letter-spacing: .34em; text-transform: uppercase; color: var(--wax); }
+.ft-label strong { display: block; margin: 10px 0 16px; font: 700 clamp(30px, 5vw, 60px)/1 var(--f-display); letter-spacing: .04em; }
+.ft-bar { display: block; width: min(320px, 60vw); height: 2px; margin: 0 auto; background: rgba(43,29,16,.15); }
+.ft-bar b { display: block; height: 100%; background: var(--wax); transform: scaleX(0); transform-origin: left; }
+
+/* ---------- Marquees ---------- */
+.marquee { position: relative; z-index: 2; overflow: hidden; padding: 22px 0; border-block: 1px solid var(--line); background: linear-gradient(90deg, var(--ink), rgba(20,16,14,.9) 50%, var(--ink)); }
+.marquee-track { display: flex; align-items: center; gap: 34px; width: max-content; will-change: transform; padding-left: 34px; }
+.marquee span { font: 700 clamp(34px, 6vw, 92px)/1 var(--f-display); letter-spacing: .02em; text-transform: uppercase; white-space: nowrap; color: transparent; -webkit-text-stroke: 1px rgba(236,229,213,.35); transition: color .4s, -webkit-text-stroke-color .4s; }
+.marquee span:nth-of-type(3n+1) { color: var(--bone); -webkit-text-stroke: 0; }
+.marquee i { font-style: normal; font-size: clamp(14px, 2vw, 26px); color: var(--red); }
+.mq-gold span:nth-of-type(3n+1) { background: var(--gild); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.mq-red { background: linear-gradient(90deg, #12060a, #2a0a10 50%, #12060a); border-color: rgba(209,29,42,.25); }
+.mq-red span { -webkit-text-stroke-color: rgba(228,84,91,.45); }
+.mq-red span:nth-of-type(3n+1) { color: #f0d9c4; }
+.mq-red i { color: var(--gold); }
+.marquee:hover span { -webkit-text-stroke-color: var(--gold); }
+
+/* ---------- The Vault ---------- */
+.vault { position: relative; overflow: hidden; }
+.vault::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(50% 40% at 50% 60%, rgba(220,174,87,.07), transparent 70%); }
+.vault-copy { max-width: 640px; margin: 22px 0 0; color: var(--bone-2); font-size: 18.5px; }
+.vault-legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 18px; font: 600 10px/1 var(--f-label); letter-spacing: .2em; text-transform: uppercase; }
+.vault-legend span::before { content: '◆ '; }
+.r-legendary { --rc: #f3d08a; --rc2: #c9973f; } .r-epic { --rc: #e4545b; --rc2: #8e1a1a; } .r-rare { --rc: #8cc4ff; --rc2: #2f5f99; } .r-common { --rc: #d8d0bd; --rc2: #6d665a; }
+.vault-legend span { color: var(--rc); }
+.vault-grid { position: relative; margin-top: clamp(40px, 7vh, 70px); display: grid; grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr)); gap: clamp(16px, 2.2vw, 28px); perspective: 1400px; }
+.vault-loading, .vault-note { grid-column: 1 / -1; margin: 0; font: italic 500 18px/1.4 var(--f-quote); color: var(--mute); text-align: center; }
+
+.relic { position: relative; aspect-ratio: 5 / 7; cursor: pointer; outline: none; }
+.relic-inner { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .7s var(--ease); transform: rotateX(var(--rx, 0deg)) rotateY(calc(var(--ry, 0deg) + var(--flip, 0deg))); }
+.relic.live .relic-inner { transition: transform .12s linear; }
+.relic.flipped { --flip: 180deg; }
+.relic:focus-visible .relic-inner { outline: 1px solid var(--gold); outline-offset: 6px; }
+.relic-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden; border: 1px solid var(--rc); background: linear-gradient(165deg, #1a1513, #0b0a0c 70%); box-shadow: 0 18px 40px rgba(0,0,0,.55), inset 0 0 0 5px #0b0a0c, inset 0 0 0 6px color-mix(in srgb, var(--rc) 45%, transparent); padding: 16px 16px 14px; display: flex; flex-direction: column; }
+.relic-back { transform: rotateY(180deg); background: repeating-linear-gradient(45deg, rgba(220,174,87,.05) 0 2px, transparent 2px 12px), radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--rc2) 55%, #0b0a0c), #0b0a0c 70%); align-items: stretch; }
+.relic-front header { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: center; font: 700 9.5px/1 var(--f-label); letter-spacing: .22em; text-transform: uppercase; color: var(--rc); }
+.relic-power { display: grid; place-items: center; width: 30px; height: 30px; font: 700 13px/1 var(--f-display); letter-spacing: 0; color: #0b0a0c; background: linear-gradient(180deg, var(--rc), var(--rc2)); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.relic-art { position: relative; z-index: 1; flex: 1; min-height: 0; margin: 10px 0 12px; display: grid; place-items: center; border: 1px solid color-mix(in srgb, var(--rc) 30%, transparent); background: radial-gradient(circle at 50% 55%, color-mix(in srgb, var(--rc2) 55%, transparent), transparent 70%), repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0 1px, transparent 1px 8px); }
+.relic-art svg { height: 62%; fill: var(--rc); filter: drop-shadow(0 0 14px color-mix(in srgb, var(--rc) 60%, transparent)); transition: transform .6s var(--ease); }
+.relic:hover .relic-art svg { transform: translateY(-4px) scale(1.06); }
+.relic-no { position: absolute; right: 8px; bottom: 6px; font: 700 12px/1 var(--f-display); color: color-mix(in srgb, var(--rc) 70%, transparent); }
+.relic h3 { position: relative; z-index: 2; margin: 0 0 6px; font: 700 clamp(16px, 1.35vw, 19px)/1.15 var(--f-display); color: var(--bone); overflow-wrap: anywhere; }
+.relic-front p { position: relative; z-index: 2; margin: 0 0 10px; font-size: 14px; line-height: 1.35; color: var(--bone-2); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.relic-front footer { position: relative; z-index: 2; display: flex; justify-content: space-between; font: 600 10px/1 var(--f-label); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
+.relic-front footer i { display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; vertical-align: -1px; }
+
+.relic-foil { position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0; mix-blend-mode: color-dodge; transition: opacity .4s;
+  background: repeating-linear-gradient(115deg, hsl(calc(var(--hue, 0deg) + 0deg) 90% 60% / .0) 0%, hsl(calc(var(--hue, 0deg) + 40deg) 90% 60% / .55) 8%, hsl(calc(var(--hue, 0deg) + 160deg) 90% 60% / .45) 16%, hsl(calc(var(--hue, 0deg) + 280deg) 90% 60% / 0) 24%);
+  background-size: 300% 300%; background-position: var(--mx, 50%) var(--my, 50%); }
+.relic-glare { position: absolute; inset: 0; z-index: 4; pointer-events: none; opacity: 0; transition: opacity .4s; background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255,250,235,.32), transparent 42%); mix-blend-mode: overlay; }
+.relic.live .relic-foil { opacity: .55; } .relic.live .relic-glare { opacity: 1; }
+.r-legendary .relic-foil { opacity: .22; } .r-legendary.live .relic-foil { opacity: .8; }
+.r-legendary .relic-face { box-shadow: 0 18px 50px rgba(0,0,0,.55), 0 0 30px rgba(243,208,138,.16), inset 0 0 0 5px #0b0a0c, inset 0 0 0 6px rgba(243,208,138,.5); }
+
+.relic-back-sigil { width: 34%; margin: 4px auto 12px; fill: color-mix(in srgb, var(--rc) 80%, transparent); }
+.relic-back dl { margin: 0; display: grid; gap: 7px; }
+.relic-back dl div { display: flex; justify-content: space-between; gap: 10px; padding-bottom: 6px; border-bottom: 1px dashed rgba(236,229,213,.12); }
+.relic-back dt { font: 600 9px/1.3 var(--f-label); letter-spacing: .16em; text-transform: uppercase; color: var(--mute); }
+.relic-back dd { margin: 0; font-size: 14px; line-height: 1.3; color: var(--bone); text-align: right; overflow-wrap: anywhere; min-width: 0; }
+.relic-back a { margin-top: auto; padding: 10px; text-align: center; font: 700 10.5px/1 var(--f-label); letter-spacing: .2em; text-transform: uppercase; color: #0b0a0c; background: linear-gradient(180deg, var(--rc), var(--rc2)); }
+
+/* ---------- Ink warp ---------- */
+.inked { filter: url(#inkWarp); }
+body.eagle .portrait-img.inked { filter: url(#inkWarp) grayscale(1) brightness(.3) sepia(1) hue-rotate(175deg) saturate(2.6); }
+
+@media (prefers-reduced-motion: reduce) {
+  .relic-inner { transition: none; }
+}
+@media (max-width: 640px) {
+  .vault-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .relic-face { padding: 10px 10px 9px; }
+  .relic-front header { font-size: 8px; letter-spacing: .14em; }
+  .relic-power { width: 24px; height: 24px; font-size: 11px; }
+  .relic-art { margin: 8px 0; }
+  .relic h3 { font-size: 13.5px; }
+  .relic-front p { display: none; }
+  .relic-front footer { font-size: 8.5px; letter-spacing: .08em; }
+  .relic-back-sigil { width: 26%; margin-bottom: 6px; }
+  .relic-back dl { gap: 4px; }
+  .relic-back dl div { flex-direction: column; gap: 2px; padding-bottom: 4px; }
+  .relic-back dl div:nth-child(n+5) { display: none; }
+  .relic-back dd { font-size: 12px; text-align: left; }
+  .relic-back a { padding: 8px 4px; font-size: 8.5px; letter-spacing: .12em; }
+}
+.ft-tip { display: block; margin-top: 18px; max-width: min(520px, 86vw); font: italic 500 17px/1.4 var(--f-quote); color: #5a4630; }

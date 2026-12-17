@@ -1,0 +1,101 @@
+/* ==========================================================================
+   ATMOSPHERE — photo mode · rain & lightning
+   ========================================================================== */
+
+/* ---------- photo mode ---------- */
+.photo-mode { position: fixed; inset: 0; z-index: 200; pointer-events: none; visibility: hidden; }
+.is-photo .photo-mode { visibility: visible; }
+.is-photo .hud, .is-photo .seq-nav, .is-photo .sync-meter, .is-photo .hud-clock, .is-photo .toasts, .is-photo .feather-hud { opacity: 0 !important; pointer-events: none !important; transition: opacity .4s; }
+.pm-lens { position: absolute; inset: 0; transition: backdrop-filter .5s, -webkit-backdrop-filter .5s; }
+.pm-bar { position: absolute; left: 0; right: 0; height: 0; background: #000; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 var(--pad); overflow: hidden; transition: height .6s var(--ease); pointer-events: auto; }
+.pm-top { top: 0; } .pm-bot { bottom: 0; flex-wrap: wrap; }
+.is-photo .pm-top { height: clamp(44px, 9vh, 84px); }
+.is-photo .pm-bot { height: clamp(64px, 11vh, 100px); }
+.pm-rec { display: flex; align-items: center; gap: 10px; font: 700 11px/1 var(--f-label); letter-spacing: .28em; text-transform: uppercase; color: var(--bone); }
+.pm-rec i { width: 9px; height: 9px; border-radius: 50%; background: var(--red); animation: pmRec 1.2s steps(1) infinite; }
+@keyframes pmRec { 50% { opacity: 0; } }
+.pm-name { font: 700 12px/1 var(--f-label); letter-spacing: .28em; text-transform: uppercase; color: var(--gold); }
+.pm-lenses, .pm-keys { display: flex; gap: 6px; flex-wrap: wrap; }
+.pm-bar button { display: inline-flex; align-items: center; gap: 8px; padding: 7px 11px; border: 1px solid var(--line-2); background: transparent; color: var(--bone-2); font: 600 10px/1 var(--f-label); letter-spacing: .18em; text-transform: uppercase; cursor: pointer; transition: color .2s, border-color .2s, background .2s; }
+.pm-bar button:hover, .pm-bar button.on { color: var(--gold); border-color: var(--gold); background: rgba(220, 174, 87, .08); }
+.pm-bar kbd { font: 700 10px/1 var(--f-label); padding: 3px 5px; border: 1px solid currentColor; opacity: .8; }
+.pm-grid { position: absolute; inset: 0; opacity: 0; transition: opacity .3s; }
+.photo-mode.grid .pm-grid { opacity: 1; }
+.pm-grid i { position: absolute; background: rgba(236, 229, 213, .28); }
+.pm-grid i:nth-child(1) { left: 33.333%; top: 0; bottom: 0; width: 1px; }
+.pm-grid i:nth-child(2) { left: 66.666%; top: 0; bottom: 0; width: 1px; }
+.pm-grid i:nth-child(3) { top: 33.333%; left: 0; right: 0; height: 1px; }
+.pm-grid i:nth-child(4) { top: 66.666%; left: 0; right: 0; height: 1px; }
+@media (max-width: 700px) {
+  .pm-keys { display: none; }
+  .pm-bar button { padding: 6px 8px; letter-spacing: .1em; }
+  .pm-bar kbd { display: none; }
+  .pm-bot { justify-content: center; }
+}
+
+/* ---------- rain & lightning ---------- */
+.leap-rain { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 4; pointer-events: none; }
+.leap-bolt { position: absolute; inset: 0; pointer-events: none; opacity: 0; background: radial-gradient(80% 60% at 50% 10%, rgba(200, 215, 255, .35), transparent 70%); }
+
+/* ---------- dossier ---------- */
+.dossier { display: none; }
+.dossier-btn { display: inline-flex; align-items: center; gap: 10px; margin: 22px auto 0; padding: 10px 16px; border: 1px dashed var(--line-2); background: transparent; color: var(--bone-2); font: 600 12px/1 var(--f-label); letter-spacing: .2em; text-transform: uppercase; cursor: pointer; transition: color .2s, border-color .2s; }
+.dossier-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+.dossier-btn small { font: italic 500 14px/1 var(--f-quote); letter-spacing: 0; text-transform: none; color: var(--mute); }
+.dossier-btn:hover, .dossier-btn:focus-visible { color: var(--gold); border-color: var(--gold); }
+@media (max-width: 520px) { .dossier-btn small { display: none; } }
+
+/* ---------- hero smoke (WebGL) ---------- */
+.hero-smoke { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
+
+/* ---------- sound: live HUD bars + mixer ---------- */
+#soundBtn.live .bars i { animation: none !important; height: 30%; transform-origin: bottom; transition: transform .08s linear; }
+.mixer { position: fixed; z-index: 240; top: calc(var(--hud-h) + 8px); right: var(--pad); width: min(320px, calc(100vw - 32px)); padding: 18px 20px 16px; background: linear-gradient(180deg, rgba(20, 16, 12, .97), rgba(10, 9, 8, .97)); border: 1px solid var(--line-2); box-shadow: 0 20px 60px rgba(0, 0, 0, .6); opacity: 0; transform: translateY(-8px); transition: opacity .25s, transform .25s var(--ease); }
+.mixer.on { opacity: 1; transform: none; }
+.mixer::before { content: ''; position: absolute; inset: 5px; border: 1px solid rgba(220, 174, 87, .15); pointer-events: none; }
+.mx-title { display: flex; justify-content: space-between; align-items: center; margin: 0 0 14px; font: 700 12px/1 var(--f-label); letter-spacing: .26em; text-transform: uppercase; color: var(--gold); }
+.mx-x { background: none; border: 0; color: var(--mute); font-size: 14px; cursor: pointer; padding: 4px; }
+.mx-x:hover { color: var(--bone); }
+.mx-row { display: grid; grid-template-columns: 78px 1fr 30px; align-items: center; gap: 10px; margin: 0 0 10px; font: 600 10px/1 var(--f-label); letter-spacing: .18em; text-transform: uppercase; color: var(--bone-2); }
+.mx-row b { font: 600 11px/1 var(--f-label); color: var(--gold); text-align: right; }
+.mx-row input { -webkit-appearance: none; appearance: none; width: 100%; height: 3px; background: linear-gradient(90deg, var(--red), var(--gold)); outline: none; cursor: pointer; }
+.mx-row input::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 12px; background: var(--bone); border: 2px solid var(--ink); transform: rotate(45deg); box-shadow: 0 0 0 1px var(--gold); }
+.mx-row input::-moz-range-thumb { width: 10px; height: 10px; background: var(--bone); border: 2px solid var(--ink); border-radius: 0; transform: rotate(45deg); }
+.mx-row input:focus-visible { box-shadow: 0 0 0 3px rgba(220, 174, 87, .35); }
+.mx-now { margin: 8px 0 12px; font: italic 500 15px/1.3 var(--f-quote); color: var(--mute); text-transform: capitalize; }
+.mx-acts { display: flex; gap: 8px; }
+.mx-acts button { flex: 1; padding: 8px 10px; background: transparent; border: 1px solid var(--line-2); color: var(--bone-2); font: 600 10px/1 var(--f-label); letter-spacing: .2em; text-transform: uppercase; cursor: pointer; }
+.mx-acts button:hover { color: var(--gold); border-color: var(--gold); }
+
+/* ---------- live weather ---------- */
+.clock-wx { display: inline-flex; align-items: center; gap: 6px; margin-left: 4px; padding-left: 11px; border-left: 1px solid var(--line-2); color: var(--bone-2); }
+.clock-wx i { font-style: normal; font-size: 12px; color: var(--gold); letter-spacing: 0; }
+.clock-wx span { color: var(--mute); }
+.hero-rain { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; }
+.hero-flash { position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0; background: radial-gradient(90% 70% at 70% 0%, rgba(205, 220, 255, .4), transparent 70%); }
+.hero-flash.on { animation: heroFlash 1s ease-out; }
+@keyframes heroFlash { 0% { opacity: 1; } 8% { opacity: .2; } 14% { opacity: .9; } 100% { opacity: 0; } }
+.blr-night .hero-glow { filter: hue-rotate(-14deg) saturate(.8) brightness(.85); }
+.blr-night .hero::before { content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(60% 50% at 80% 0%, rgba(80, 110, 190, .14), transparent 70%); }
+
+/* ---------- keyboard map ---------- */
+.keymap { position: fixed; inset: 0; z-index: 235; display: grid; place-items: center; padding: 20px; background: rgba(4, 4, 6, .72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); opacity: 0; transition: opacity .25s; }
+.keymap.on { opacity: 1; }
+.keymap-card { position: relative; width: min(560px, 100%); max-height: calc(100vh - 40px); overflow: auto; padding: 30px 32px 26px; background: linear-gradient(180deg, #15110d, #0b0a09); border: 1px solid var(--line-2); transform: translateY(12px); transition: transform .35s var(--ease); }
+.keymap.on .keymap-card { transform: none; }
+.keymap-card::before { content: ''; position: absolute; inset: 6px; border: 1px solid rgba(220, 174, 87, .15); pointer-events: none; }
+.keymap-card .kicker { margin-bottom: 10px; }
+.keymap-card h2 { margin: 0 0 20px; font: 900 clamp(26px, 4vw, 36px)/1.05 var(--f-display); }
+.keymap-card ul { list-style: none; margin: 0 0 20px; padding: 0; display: grid; gap: 2px; }
+.keymap-card li { display: grid; grid-template-columns: 74px 150px 1fr; align-items: center; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.keymap-card kbd { justify-self: start; min-width: 30px; padding: 6px 8px; border: 1px solid var(--gold); color: var(--gold); font: 700 11px/1 var(--f-label); letter-spacing: .08em; text-align: center; }
+.keymap-card li b { font: 700 13px/1.2 var(--f-label); letter-spacing: .1em; text-transform: uppercase; color: var(--bone); }
+.keymap-card li small { font: italic 500 15px/1.3 var(--f-quote); color: var(--mute); }
+.keymap-x { display: inline-flex; gap: 10px; align-items: center; background: transparent; border: 1px solid var(--line-2); color: var(--bone-2); padding: 9px 14px; font: 600 11px/1 var(--f-label); letter-spacing: .2em; text-transform: uppercase; cursor: pointer; }
+.keymap-x:hover, .keymap-x:focus-visible { color: var(--gold); border-color: var(--gold); }
+.keymap-x kbd { padding: 3px 5px; border: 1px solid currentColor; font: 700 9px/1 var(--f-label); }
+@media (max-width: 560px) { .keymap-card li { grid-template-columns: 62px 1fr; } .keymap-card li small { grid-column: 2; } .keymap-card { padding: 24px 20px 20px; } }
+
+/* panels toggled with the hidden attribute must really disappear
+   (an author display value would otherwise override [hidden]) */
+.keymap[hidden], .mixer[hidden], .modal[hidden], .photo-mode[hidden] { display: none !important; }

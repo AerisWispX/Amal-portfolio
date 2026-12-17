@@ -1,0 +1,84 @@
+/* ==========================================================================
+   ORIGINS — chalkboard & Kerala monsoon window · THE CREED — sliced tenets
+   ========================================================================== */
+
+/* ---------- origins ---------- */
+.origins { position: relative; }
+.origins-pin { position: relative; height: 100vh; height: 100svh; overflow: hidden; display: grid; grid-template-rows: auto 1fr auto; gap: 2vh; padding: calc(var(--hud-h) + 3vh) var(--pad) 64px; background: radial-gradient(90% 70% at 30% 40%, #1c1712, #0a0908 70%); }
+.or-head h2 { margin: 0; font: 900 clamp(26px, 3.4vw, 50px)/1.04 var(--f-display); }
+.or-head .kicker { margin-bottom: 14px; }
+.or-stage { min-height: 0; display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: clamp(16px, 3vw, 44px); align-items: center; }
+
+.or-board { position: relative; height: 100%; max-height: 62vh; min-height: 0; padding: 18px; background: linear-gradient(135deg, #5a3a22, #3a2414 60%, #4a2f1b); box-shadow: 0 30px 60px rgba(0, 0, 0, .55), inset 0 0 0 2px rgba(0, 0, 0, .4); }
+.or-board::before { content: ''; position: absolute; inset: 18px; background:
+    radial-gradient(120% 90% at 30% 30%, rgba(255, 255, 255, .06), transparent 60%),
+    radial-gradient(80% 60% at 80% 80%, rgba(255, 255, 255, .04), transparent 60%),
+    #1d2b24; box-shadow: inset 0 0 60px rgba(0, 0, 0, .6); }
+.chalk { position: relative; width: 100%; height: 100%; display: block; }
+.ch { font: 700 52px/1 'Caveat', 'Segoe Print', cursive; fill: rgba(240, 238, 226, .92); fill-opacity: 0; stroke: rgba(240, 238, 226, .85); stroke-width: 1.1; }
+.ch-1 { font-size: 40px; fill: rgba(243, 208, 138, .9); stroke: rgba(243, 208, 138, .8); }
+.ch-2 { font-size: 66px; }
+.ch-3 { fill: rgba(228, 170, 160, .92); stroke: rgba(228, 170, 160, .85); }
+.ch-4 { font-size: 42px; font-weight: 500; }
+.ch-line, .ch-doodle path { fill: none; stroke: rgba(240, 238, 226, .7); stroke-width: 3; stroke-linecap: round; }
+.ch-doodle { opacity: 0; }
+.ch-doodle text { font: 500 34px/1 'Caveat', cursive; fill: rgba(240, 238, 226, .6); }
+.or-ledge { position: absolute; left: 18px; right: 18px; bottom: 4px; height: 12px; background: #2a1a0e; box-shadow: 0 4px 8px rgba(0, 0, 0, .5); }
+.or-ledge i { position: absolute; bottom: 10px; width: 26px; height: 7px; border-radius: 3px; background: #f1eee2; }
+.or-ledge i:nth-child(1) { left: 12%; transform: rotate(-6deg); }
+.or-ledge i:nth-child(2) { left: 18%; width: 16px; background: #f0c2b8; }
+.or-ledge b { position: absolute; right: 10%; bottom: 10px; width: 54px; height: 16px; background: linear-gradient(#6b4a2c 0 55%, #d9d4c4 55%); border-radius: 2px; }
+
+.or-window { position: relative; height: 100%; max-height: 62vh; min-height: 0; overflow: hidden; border: 14px solid #3d2716; box-shadow: 0 30px 60px rgba(0, 0, 0, .55), inset 0 0 40px rgba(0, 0, 0, .5); background: #59707a; }
+.or-scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.or-sun { opacity: 0; filter: drop-shadow(0 0 30px #f6dc9a); }
+.or-sky { transition: filter .3s; }
+.or-h1, .or-h2, .or-h3 { will-change: transform; }
+.or-rain { position: absolute; inset: -20% 0 0; background: repeating-linear-gradient(104deg, transparent 0 9px, rgba(220, 230, 240, .32) 9px 10px, transparent 10px 23px); animation: orRain .45s linear infinite; mix-blend-mode: screen; }
+@keyframes orRain { to { transform: translate(-12px, 64px); } }
+.or-bars { position: absolute; inset: 0; display: flex; justify-content: space-evenly; pointer-events: none; }
+.or-bars i { width: 9px; background: linear-gradient(90deg, #2a190c, #5a3a20 50%, #2a190c); box-shadow: 2px 0 4px rgba(0, 0, 0, .5); }
+.or-caption { position: absolute; left: 10px; bottom: 8px; margin: 0; padding: 4px 8px; background: rgba(10, 8, 6, .65); font: 600 10px/1 var(--f-label); letter-spacing: .24em; text-transform: uppercase; color: var(--bone-2); }
+.or-window.sunny .or-caption::after { content: ' · the rain clears'; color: var(--gold); }
+
+.or-grade { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; font: 600 11px/1 var(--f-label); letter-spacing: .26em; text-transform: uppercase; color: var(--mute); }
+.or-grade b { min-width: 9ch; font: 900 clamp(20px, 2.2vw, 30px)/1 var(--f-display); letter-spacing: .04em; text-transform: none; color: var(--gold); }
+.or-grade ol { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.or-grade li { width: 34px; height: 4px; background: var(--line-2); transition: background .4s; }
+.or-grade li.on { background: linear-gradient(90deg, var(--red), var(--gold)); }
+.or-plane { position: absolute; left: 0; top: 0; width: 56px; height: 38px; z-index: 6; opacity: 0; pointer-events: none; will-change: transform; }
+.or-plane path { fill: #f4efe0; stroke: #b9ad94; stroke-width: 1.2; stroke-linejoin: round; }
+
+@media (max-width: 860px) {
+  .or-stage { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1.25fr) minmax(0, 1fr); gap: 12px; }
+  .or-board, .or-window { max-height: none; }
+  .or-board { padding: 10px; }
+  .or-board::before { inset: 10px; }
+  .or-window { border-width: 8px; }
+  .or-head h2 { font-size: clamp(22px, 6.4vw, 32px); }
+  .or-grade { gap: 10px; }
+  .or-grade li { width: 22px; }
+}
+@media (prefers-reduced-motion: reduce) { .or-rain { animation: none; } }
+
+/* ---------- the creed ---------- */
+.creed-chapter { position: relative; }
+.creed-pin { position: relative; height: 100vh; height: 100svh; overflow: hidden; display: grid; place-items: center; background: radial-gradient(70% 60% at 50% 50%, #1a0a0c, #050405 75%); }
+.creed-k { position: absolute; left: var(--pad); top: calc(var(--hud-h) + 4vh); margin: 0; }
+.creed-stage { position: relative; width: 100%; height: 40vh; display: grid; place-items: center; }
+.creed-line { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; will-change: transform, opacity, filter; }
+.creed-line::before { content: attr(data-n); position: absolute; top: 4%; font: 700 13px/1 var(--f-label); letter-spacing: .5em; color: var(--red-2); }
+.cr-half { grid-area: 1 / 1; padding: 0 var(--pad); font: 900 clamp(44px, 9vw, 150px)/1 var(--f-display); letter-spacing: .01em; text-align: center; color: var(--bone); white-space: nowrap; will-change: transform, opacity; }
+.cr-top { clip-path: inset(0 0 50% 0); }
+.cr-bot { clip-path: inset(50% 0 0 0); color: #d9cfbb; }
+.creed-line:nth-child(2) .cr-half { background: var(--gild); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.creed-slash { position: absolute; left: 4%; right: 4%; top: 50%; height: 3px; margin-top: -1.5px; background: linear-gradient(90deg, transparent, #fff 20%, #ffe6b0 50%, #fff 80%, transparent); box-shadow: 0 0 18px 4px rgba(255, 220, 160, .7), 0 0 60px 10px rgba(209, 29, 42, .45); transform-origin: left center; transform: scaleX(0); opacity: 0; pointer-events: none; }
+.creed-sparks { position: absolute; left: 50%; top: 50%; width: 0; height: 0; pointer-events: none; }
+.creed-sparks i { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: #ffd38a; box-shadow: 0 0 8px #ff9a3a; }
+.creed-final { position: absolute; left: 50%; bottom: 14vh; width: min(900px, 88vw); transform: translateX(-50%); text-align: center; opacity: 0; }
+.creed-sigil { display: block; margin: 0 auto; width: 34px; height: 41px; fill: var(--red); }
+.creed-final p { margin: 12px 0 0; font: 500 clamp(17px, 1.7vw, 24px)/1.5 var(--f-body); color: var(--bone-2); }
+.creed-final i { color: var(--gold); font-style: normal; margin: 0 6px; }
+.creed-count { position: absolute; right: var(--pad); bottom: 5vh; margin: 0; font: 600 12px/1 var(--f-label); letter-spacing: .3em; color: var(--mute); }
+.creed-count b { font: 900 30px/1 var(--f-display); color: var(--gold); letter-spacing: .04em; }
+@media (max-width: 640px) { .cr-half { font-size: clamp(34px, 11vw, 60px); white-space: normal; } .creed-final { bottom: 10vh; } }

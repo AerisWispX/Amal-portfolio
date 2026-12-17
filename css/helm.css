@@ -1,0 +1,60 @@
+/* ==========================================================================
+   WAR AT SEA — first-person helm, 3D naval battle overlay
+   ========================================================================== */
+.helm { position: relative; }
+.helm-pin { position: relative; height: 100vh; height: 100svh; overflow: hidden; cursor: crosshair; user-select: none;
+  background: radial-gradient(80% 50% at 50% 62%, #4a1a10, #120808 60%, #060608); }
+.helm-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.helm-veil { position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(120% 90% at 50% 55%, transparent 55%, rgba(0, 0, 0, .7)),
+              linear-gradient(180deg, rgba(6, 6, 8, .55), transparent 22%, transparent 78%, rgba(6, 6, 8, .7)); }
+.helm-veil::after { content: ''; position: absolute; inset: -50%; opacity: .07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: helmGrain .8s steps(4) infinite; }
+@keyframes helmGrain { 0% { transform: translate(0, 0); } 33% { transform: translate(-5%, 3%); } 66% { transform: translate(4%, -4%); } 100% { transform: translate(0, 0); } }
+.helm-hit { position: absolute; inset: 0; pointer-events: none; opacity: 0; background: radial-gradient(90% 80% at 50% 50%, transparent 40%, rgba(209, 29, 42, .55)); }
+.helm-hit.on { animation: helmHit .7s ease-out; }
+@keyframes helmHit { 0% { opacity: 1; } 100% { opacity: 0; } }
+
+.helm-head { position: absolute; left: var(--pad); top: calc(var(--hud-h) + 6vh); z-index: 2; max-width: 560px; pointer-events: none; }
+.helm-head h2 { margin: 10px 0 12px; padding-right: .1em; font: 900 clamp(40px, 6vw, 92px)/1 var(--f-display); text-shadow: 0 6px 30px rgba(0, 0, 0, .7); }
+.helm-sub { margin: 0; font: italic 400 clamp(17px, 1.5vw, 21px)/1.4 var(--f-body); color: var(--bone-2); text-shadow: 0 2px 10px #000; }
+
+.helm-obj { position: absolute; right: var(--pad); top: calc(var(--hud-h) + 3vh); z-index: 2; padding: 12px 18px; pointer-events: none;
+  background: rgba(6, 6, 8, .6); border: 1px solid rgba(220, 174, 87, .4); outline: 1px solid rgba(220, 174, 87, .15); outline-offset: 3px; }
+.helm-obj-k { margin: 0 0 4px; font: 600 11px/1 var(--f-display); letter-spacing: .26em; text-transform: uppercase; color: var(--gold); }
+.helm-obj-t { margin: 0; font-size: 17px; color: var(--bone); }
+.helm-obj-t b { margin-left: 8px; color: var(--gold-2); font-family: var(--f-display); }
+
+.helm-gauges { position: absolute; left: var(--pad); bottom: 74px; z-index: 2; display: flex; gap: 22px; align-items: flex-end; pointer-events: none; }
+.helm-gauge span, .helm-heading span { display: block; margin-bottom: 6px; font: 600 10px/1 var(--f-display); letter-spacing: .26em; text-transform: uppercase; color: var(--mute); }
+.helm-gauge i { display: block; width: clamp(90px, 12vw, 170px); height: 6px; background: rgba(236, 229, 213, .12); border: 1px solid rgba(220, 174, 87, .35); }
+.helm-gauge b { display: block; height: 100%; transform-origin: 0 50%; background: linear-gradient(90deg, var(--red-deep), var(--red)); }
+.helm-gauge + .helm-gauge b { background: var(--gild); }
+.helm-heading b { font: 700 18px/1 var(--f-display); color: var(--bone); letter-spacing: .08em; }
+
+.helm-hint { position: absolute; right: var(--pad); bottom: 74px; z-index: 2; margin: 0; pointer-events: none;
+  font: 600 11px/1 var(--f-display); letter-spacing: .24em; text-transform: uppercase; color: var(--bone-2); opacity: .8; }
+.helm-hint .touch { display: none; }
+@media (hover: none) { .helm-hint .fine { display: none; } .helm-hint .touch { display: inline; } }
+
+.helm-cap { position: absolute; left: 50%; top: 40%; z-index: 3; margin: 0; translate: -50% -50%; pointer-events: none; white-space: nowrap;
+  font: 900 clamp(28px, 4.4vw, 64px)/1 var(--f-display); letter-spacing: .08em; text-transform: uppercase;
+  background: var(--gild); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 4px 18px rgba(0, 0, 0, .8)); opacity: 0; scale: 1.4; transition: opacity .25s, scale .35s cubic-bezier(.2, .9, .3, 1.2); }
+.helm-cap.on { opacity: 1; scale: 1; }
+
+.helm-load { position: absolute; left: 50%; top: 50%; translate: -50% -50%; margin: 0; z-index: 2; font: 600 12px/1 var(--f-display); letter-spacing: .3em; text-transform: uppercase; color: var(--gold); transition: opacity .6s; }
+.helm-load.gone { opacity: 0; pointer-events: none; }
+.helm.no-gl .helm-pin { cursor: default; }
+.helm.no-gl .helm-gauges, .helm.no-gl .helm-hint, .helm.no-gl .helm-obj { display: none; }
+
+@media (max-width: 760px) {
+  .helm-head { top: calc(var(--hud-h) + 9vh); right: var(--pad); }
+  .helm-obj { top: calc(var(--hud-h) + 1vh); left: var(--pad); right: auto; padding: 8px 12px; }
+  .helm-obj-t { font-size: 15px; }
+  .helm-gauges { gap: 14px; bottom: 92px; }
+  .helm-hint { left: var(--pad); right: auto; bottom: 66px; }
+  .helm-cap { font-size: 8vw; }
+}
+@media (prefers-reduced-motion: reduce) { .helm-veil::after { animation: none; } }
