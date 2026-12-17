@@ -1,0 +1,10 @@
+{
+  "name": "Amal Kurian Tomy // Memory Protocol",
+  "short_name": "A.K.T",
+  "description": "MCA scholar and developer. Enter the memory.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#060608",
+  "theme_color": "#060608",
+  "icons": [{ "src": "./assets/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

@@ -1,0 +1,17 @@
+import { NodeIO } from '@gltf-transform/core';
+import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
+import { prune, dedup, meshopt, textureCompress, simplify, weld, flatten, join, center } from '@gltf-transform/functions';
+import { MeshoptEncoder, MeshoptSimplifier } from 'meshoptimizer';
+import sharp from 'sharp';
+await MeshoptEncoder.ready; await MeshoptSimplifier.ready;
+const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.encoder': MeshoptEncoder });
+const [,, inp, out, size = '512', ratio = '1'] = process.argv;
+const d = await io.read(inp);
+const tf = [dedup(), weld()];
+if (+ratio < 1) tf.push(simplify({ simplifier: MeshoptSimplifier, ratio: +ratio, error: 0.002 }));
+tf.push(textureCompress({ encoder: sharp, targetFormat: 'webp', resize: [+size, +size], quality: 72 }), prune(), meshopt({ encoder: MeshoptEncoder, level: 'high' }));
+await d.transform(...tf);
+const r = d.getRoot();
+let tris = 0; for (const m of r.listMeshes()) for (const p of m.listPrimitives()) tris += (p.getIndices()?.getCount() || 0) / 3;
+console.log(out.split('/').pop(), 'meshes', r.listMeshes().length, 'tris', tris, 'tex', r.listTextures().map(t => t.getName() || t.getURI()).length, 'mats', r.listMaterials().map(m => m.getName()).join('|'));
+await io.write(out, d);

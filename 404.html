@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Memory corrupted // Amal Kurian Tomy</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet" />
+  <style>
+    :root { --ink: #060608; --bone: #ece5d5; --mute: #8a8376; --red: #d11d2a; --red-2: #e4545b; --gold: #dcae57; --eagle: #6db6ff; }
+    * { box-sizing: border-box; margin: 0; }
+    html, body { height: 100%; }
+    body { display: grid; place-items: center; background: radial-gradient(90% 70% at 50% 120%, #3a0a0f, var(--ink) 60%); color: var(--bone); font-family: 'Cinzel', Georgia, serif; text-align: center; overflow: hidden; padding: 24px; }
+    body::before { content: ''; position: fixed; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(109, 182, 255, .04) 0 2px, transparent 2px 4px); }
+    canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: .5; }
+    main { position: relative; max-width: 640px; }
+    .k { font: 600 12px/1 'Cinzel', serif; letter-spacing: .34em; text-transform: uppercase; color: var(--red-2); }
+    h1 { margin: 22px 0 0; font: 900 clamp(84px, 22vw, 200px)/.9 'Cinzel', serif; letter-spacing: .04em; position: relative; }
+    h1 span { position: relative; display: inline-block; animation: glitch 3s steps(1) infinite; }
+    h1 span::before, h1 span::after { content: attr(data-t); position: absolute; inset: 0; }
+    h1 span::before { color: var(--red); clip-path: inset(0 0 60% 0); transform: translateX(-6px); opacity: 0; animation: split 3s steps(1) infinite; }
+    h1 span::after { color: var(--eagle); clip-path: inset(55% 0 0 0); transform: translateX(6px); opacity: 0; animation: split 3s steps(1) infinite .04s; }
+    @keyframes split { 0%, 100% { opacity: 0; } 8% { opacity: .85; } 11% { opacity: 0; } 52% { opacity: .7; } 55% { opacity: 0; } }
+    h1 span { text-shadow: 0 0 40px rgba(209, 29, 42, .35); }
+    @keyframes glitch { 0%, 100% { transform: none; } 8% { transform: skewX(10deg) translateX(-6px); } 10% { transform: none; } 52% { transform: translateY(3px) skewX(-6deg); } 54% { transform: none; } }
+    h2 { margin: 18px 0 0; font: 700 clamp(20px, 3vw, 30px)/1.2 'Cinzel', serif; letter-spacing: .12em; text-transform: uppercase; }
+    p { margin: 16px auto 0; max-width: 460px; font: italic 500 21px/1.45 'Cormorant Garamond', Georgia, serif; color: var(--mute); }
+    a { display: inline-flex; align-items: center; gap: 12px; margin-top: 36px; padding: 16px 28px; border: 1px solid var(--gold); color: var(--gold); text-decoration: none; font: 700 13px/1 'Cinzel', serif; letter-spacing: .24em; text-transform: uppercase; transition: background .25s, color .25s; }
+    a::before { content: ''; width: 8px; height: 8px; background: currentColor; transform: rotate(45deg); }
+    a:hover, a:focus-visible { background: var(--gold); color: var(--ink); }
+    .code { margin-top: 28px; font: 500 11px/1.6 ui-monospace, Consolas, monospace; letter-spacing: .1em; color: #4c4840; }
+    @media (prefers-reduced-motion: reduce) { h1 span { animation: none; } }
+  </style>
+</head>
+<body>
+  <canvas id="rain" aria-hidden="true"></canvas>
+  <main>
+    <p class="k">Animus · Error</p>
+    <h1><span data-t="404">404</span></h1>
+    <h2>Memory corrupted</h2>
+    <p>This memory never happened, or the subject has wandered beyond the edges of the simulation.</p>
+    <a href="./">Return to the Animus</a>
+    <p class="code" id="code">DESYNC_TRACE 0x404 · sequence lost</p>
+  </main>
+  <script>
+    document.getElementById('code').textContent = 'DESYNC_TRACE 0x404 · ' + location.pathname.slice(0, 60);
+    (function () {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var c = document.getElementById('rain'), g = c.getContext('2d'), W, H, cols, ys;
+      var glyphs = '◆ANIMUS01⟡ΔΣΩ';
+      function size() { W = c.width = innerWidth; H = c.height = innerHeight; cols = Math.ceil(W / 18); ys = Array.from({ length: cols }, function () { return Math.random() * H; }); }
+      size(); addEventListener('resize', size);
+      (function f() {
+        g.fillStyle = 'rgba(6,6,8,.12)'; g.fillRect(0, 0, W, H);
+        g.font = '14px Consolas, monospace';
+        for (var i = 0; i < cols; i++) {
+          g.fillStyle = Math.random() < 0.03 ? '#e4545b' : 'rgba(109,182,255,.55)';
+          g.fillText(glyphs[(Math.random() * glyphs.length) | 0], i * 18, ys[i]);
+          ys[i] = ys[i] > H + Math.random() * 4000 ? 0 : ys[i] + 18;
+        }
+        setTimeout(function () { requestAnimationFrame(f); }, 50);
+      })();
+    })();
+  </script>
+</body>
+</html>
